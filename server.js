@@ -154,6 +154,7 @@ app.get('/api/products', async (req, res) => {
       content: p.content || p.piece_per_box || '',
       piece_per_box: p.content || p.piece_per_box || '',
       image: p.image || '',
+      youtube_url: p.youtube_url || '',
       status: p.status || (p.is_active ? 'Active' : 'Inactive')
     }));
     res.json({ success: true, products });
@@ -164,12 +165,12 @@ app.get('/api/products', async (req, res) => {
 });
 
 app.post('/api/products', async (req, res) => {
-  const { name, tamil_name, category, actual_price, discount_price, content, image, status } = req.body;
+  const { name, tamil_name, category, actual_price, discount_price, content, image, youtube_url, status } = req.body;
   try {
     const prodId = 'PROD-' + Math.random().toString(36).substr(2, 9).toUpperCase();
     const result = await query(
-      `INSERT INTO products (product_id, name, tamil_name, category, price, actual_price, discount_price, content, piece_per_box, image, status, is_active)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO products (product_id, name, tamil_name, category, price, actual_price, discount_price, content, piece_per_box, image, youtube_url, status, is_active)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         prodId,
         name || '',
@@ -181,6 +182,7 @@ app.post('/api/products', async (req, res) => {
         content || '',
         content || '',
         image || '',
+        youtube_url || '',
         status || 'Active',
         status === 'Inactive' ? 0 : 1
       ]
@@ -194,7 +196,7 @@ app.post('/api/products', async (req, res) => {
 
 app.put('/api/products/:id', async (req, res) => {
   const { id } = req.params;
-  const { name, tamil_name, category, actual_price, discount_price, content, image, status } = req.body;
+  const { name, tamil_name, category, actual_price, discount_price, content, image, youtube_url, status } = req.body;
   const parsedActual = actual_price !== undefined && actual_price !== null && actual_price !== '' ? parseFloat(actual_price) : null;
   const parsedDiscount = discount_price !== undefined && discount_price !== null && discount_price !== '' ? parseFloat(discount_price) : null;
   const isActiveVal = status !== undefined && status !== null ? (status === 'Inactive' ? 0 : 1) : null;
@@ -210,6 +212,7 @@ app.put('/api/products/:id', async (req, res) => {
         content = COALESCE(?, content),
         piece_per_box = COALESCE(?, piece_per_box),
         image = COALESCE(?, image),
+        youtube_url = COALESCE(?, youtube_url),
         status = COALESCE(?, status),
         is_active = COALESCE(?, is_active)
        WHERE id = ?`,
@@ -218,7 +221,7 @@ app.put('/api/products/:id', async (req, res) => {
         parsedActual,
         parsedActual,
         parsedDiscount,
-        content ?? null, content ?? null, image ?? null, status ?? null,
+        content ?? null, content ?? null, image ?? null, youtube_url ?? null, status ?? null,
         isActiveVal, id
       ]
     );
