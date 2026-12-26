@@ -4,7 +4,7 @@ const dotenv = require('dotenv');
 dotenv.config();
 
 const pool = mysql.createPool({
-  host: process.env.DB_HOST || 'srv1401.hstgr.io',
+  host: process.env.DB_HOST || 'srv1991.hstgr.io',
   port: parseInt(process.env.DB_PORT, 10) || 3306,
   user: process.env.DB_USER || 'u431919620_balajiagencies',
   password: process.env.DB_PASSWORD || 'Balajiagencies@10',
