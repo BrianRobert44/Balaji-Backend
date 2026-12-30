@@ -345,10 +345,10 @@ app.post('/api/orders', async (req, res) => {
   try {
     await conn.beginTransaction();
 
-    // 1. Generate Order ID (SBA-XXXXXXX)
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    // 1. Generate Order ID (SBA-XXXXXX, alphabets only, no numbers)
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     let secureOrderId = 'SBA-';
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 6; i++) {
       secureOrderId += chars.charAt(Math.floor(Math.random() * chars.length));
     }
 
@@ -647,6 +647,7 @@ app.get('/api/settings', async (req, res) => {
       popupButtonText: 'Explore Crackers',
       popupButtonLink: '/products',
       popupFont: 'font-jakarta',
+      checkoutStates: ['Tamil Nadu', 'Karnataka'],
       brandImages: [
         "/Brand/brand1.jpg",
         "/Brand/brand2.jpg",
